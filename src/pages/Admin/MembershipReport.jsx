@@ -468,6 +468,12 @@ export default function MembershipReport() {
         <h2 className="text-3xl font-bold mb-4 text-gray-800 flex justify-between items-center flex-wrap gap-2">
           Membership Report
           <div className="flex items-center gap-2">
+            <a
+              href="/dashboard/member/add"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded font-semibold text-sm shadow"
+            >
+              + Add Member Manually
+            </a>
             <button
               onClick={handleExportAllXLSX}
               disabled={!!exportLoading}
@@ -575,6 +581,12 @@ export default function MembershipReport() {
                           >
                             View Card
                           </button>
+                          <a
+                            href={`/dashboard/member/edit/${s._id || s.id}`}
+                            className="inline-block bg-amber-500 hover:bg-amber-600 transition text-white px-4 py-2 rounded font-semibold text-xs shadow"
+                          >
+                            Edit
+                          </a>
                           <button
                             onClick={() => handleSendCardWhatsApp(s)}
                             disabled={sendingWhatsApp === (s.membershipId || s.id)}

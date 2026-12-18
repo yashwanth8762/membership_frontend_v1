@@ -218,7 +218,9 @@ const MembershipCard = ({
   const photo = getPhoto();
 
   const cardId = membershipNumber;
-  const qrValue = `${API_BASE_URL}membership/user/${membershipData?.membershipId}`;
+  // QR uses the permanent record id, so the scan opens this member even if the membership ID is renumbered
+  const qrTarget = membershipData?._id || membershipData?.id || membershipData?.membershipId;
+  const qrValue = qrTarget ? `${API_BASE_URL}membership/user/${encodeURIComponent(qrTarget)}` : "";
 
   const handleColorChange = (idx) => {
     setColorIdx(idx);
@@ -261,7 +263,7 @@ const MembershipCard = ({
             {/* Logo image on left */}
             <div className="flex-shrink-0 ">
   <img
-    src="assets/logo3.png"
+    src="/assets/logo3.png"
     alt="Logo"
     crossOrigin="anonymous"
     style={{ height: 75, width: 160, objectFit: "contain" }} // increased size
@@ -425,7 +427,7 @@ const MembershipCard = ({
               <div className="text-center flex flex-col items-center">
                 {/* Signature image above the line */}
                 <img
-                  src="assets/signnew.jpeg"
+                  src="/assets/signnew.jpeg"
                   alt="Signature of Secretary"
                   crossOrigin="anonymous"
                   style={{ height: 30, width: 'auto', objectFit: 'contain', marginBottom: -1 }}
