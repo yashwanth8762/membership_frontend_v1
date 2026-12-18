@@ -77,6 +77,7 @@ export default function App() {
       {isAdmin ? (
         <>
           <Route path="/" element={<Navigate to="/dashboard" />} />
+          <Route path="/membership/user/:membershipId" element={<UserDetailsPage />} />
           <Route path="/dashboard" element={<RootOutlet />}>
             <Route index element={<AdminHome />} />
             <Route path="membership/create" element={<AddMembershipForm />} />
